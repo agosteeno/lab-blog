@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Weight vs Equal Weight · agosteeno Lab</title>
+  <meta name="description" content="Confronta la ponderazione per capitalizzazione e quella equal weight in un indice simulato.">
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <strong>agosteeno · Lab</strong>
+    <a href="https://agosteeno.wordpress.com/lab/">Torna al blog</a>
+    </header>
+<main class="market-weight">
+  <div class="eyebrow">Esperimento 02 · Diversificazione</div>
+  <h1>Market Weight vs Equal Weight</h1>
+  <p class="intro">Le stesse società, due indici diversi: quanto cambia la concentrazione di un portafoglio quando il peso dei titoli dipende dalla loro capitalizzazione anziché essere uguale per tutti?</p>
+  <section>
+    <div class="section-head">
+    <div>
+    <h2>Costruisci il tuo indice</h2>
+    <p class="note">Sei società immaginarie, distribuite in tre aree geografiche. Modifica la capitalizzazione iniziale e il rendimento di ciascuna per simulare uno scenario.</p>
+    </div>
+    <button id="reset">Ripristina</button>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+    <tr>
+    <th scope="col">Società</th>
+    <th scope="col">Area</th>
+    <th scope="col">Capitalizzazione (mld €)</th>
+    <th scope="col">Rendimento (%)</th>
+    </tr>
+    </thead>
+      <tbody id="companies">
+    </tbody>
+    </table>
+    </div>
+  </section>
+  <section>
+    <h2>Come cambia il peso delle società?</h2>
+    <p class="note">I pesi sono calcolati all'inizio dello scenario; l'indice equal weight assegna a ogni titolo un sesto del capitale.</p>
+    <div class="charts">
+      <article class="panel">
+    <h3>Market cap weight</h3>
+    <p class="note">Peso proporzionale alla capitalizzazione</p>
+    <div id="marketBars">
+    </div>
+    <div class="stats">
+    <div>
+    <small>Prime 3 società</small>
+    <strong id="marketTop">
+    </strong>
+    </div>
+    <div>
+    <small>Rendimento simulato</small>
+    <strong id="marketReturn">
+    </strong>
+    </div>
+    </div>
+    </article>
+      <article class="panel">
+    <h3>Equal weight</h3>
+    <p class="note">Stesso peso per ogni società</p>
+    <div id="equalBars">
+    </div>
+    <div class="stats">
+    <div>
+    <small>Prime 3 società</small>
+    <strong id="equalTop">
+    </strong>
+    </div>
+    <div>
+    <small>Rendimento simulato</small>
+    <strong id="equalReturn">
+    </strong>
+    </div>
+    </div>
+    </article>
+    </div>
+  </section>
+  <section>
+    <h2>Esposizione geografica iniziale</h2>
+    <div class="legend">
+    <span>
+    <i class="swatch usa">
+    </i>USA</span>
+    <span>
+    <i class="swatch europe">
+    </i>Europa</span>
+    <span>
+    <i class="swatch japan">
+    </i>Giappone</span>
+    </div>
+    <div id="regions" class="regions">
+    </div>
+    <p class="insight" id="insight" aria-live="polite">
+    </p>
+  </section>
+  <section class="explain">
+    <h2>Come leggere l'esperimento</h2>
+    <p>Un indice ponderato per capitalizzazione tende ad attribuire più peso alle società più grandi. Un indice equiponderato distribuisce invece il capitale in parti uguali tra i titoli al momento del ribilanciamento, non necessariamente tra le aree geografiche.</p>
+    <p class="note">Dati ipotetici. I rendimenti mostrati sono la media ponderata dei rendimenti inseriti in un singolo periodo, senza ribilanciamenti intermedi, commissioni, imposte o variazioni valutarie. Non descrivono un indice reale né prevedono i rendimenti futuri.</p>
+  </section>
+</main>
+<footer>agosteeno · Un laboratorio personale</footer>
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Linear vs Logarithmic · agosteeno Lab</title>
+    <meta name="description" content="S&amp;P 500 dal 1957 al 2025: confronta la crescita in punti e in percentuale.">
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <strong>agosteeno · Lab</strong>
+      <a href="https://agosteeno.wordpress.com/lab/">Torna al blog</a>
+    </header>
+    <main>
+      <div class="eyebrow">Esperimento 01 · Visualizzazione dei dati</div>
+      <h1>Linear vs Logarithmic</h1>
+      <p class="intro">Guardando lo storico di un indice azionario, gli ultimi anni sembrano spesso una crescita senza precedenti. Ma è il ritmo della crescita a essere cambiato o è il livello di partenza a far sembrare più ripida la curva?</p>
+
+      <section aria-label="Confronto storico">
+        <h2>S&amp;P 500 · 1957–2025</h2>
+        <p class="note">Chiusure di fine anno, in punti indice. Scegli due periodi della stessa durata e confrontali su entrambe le scale.</p>
+
+        <div class="control-row">
+          <div>
+            <label for="startA">Inizio periodo A</label>
+            <select id="startA"></select>
+          </div>
+          <div>
+            <label for="startB">Inizio periodo B</label>
+            <select id="startB"></select>
+          </div>
+          <div>
+            <label for="duration">Durata (anni)</label>
+            <select id="duration">
+              <option>5</option>
+              <option selected>10</option>
+              <option>15</option>
+              <option>20</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="comparison" aria-live="polite">
+          <div class="period">
+            <div class="label" id="periodA"></div>
+            <strong id="pctA"></strong>
+            <p id="pointsA"></p>
+            <p id="cagrA"></p>
+          </div>
+          <div class="period b">
+            <div class="label" id="periodB"></div>
+            <strong id="pctB"></strong>
+            <p id="pointsB"></p>
+            <p id="cagrB"></p>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="swatch"></i>Periodo A</span>
+          <span><i class="swatch b"></i>Periodo B</span>
+        </div>
+
+        <div class="charts">
+          <article class="panel">
+            <h2>Scala lineare</h2>
+            <p>La distanza verticale esprime differenze in punti.</p>
+            <svg id="linear" role="img" aria-label="Storico in scala lineare" viewBox="0 0 510 305"></svg>
+          </article>
+          <article class="panel">
+            <h2>Scala logaritmica</h2>
+            <p>La distanza verticale esprime rapporti tra valori.</p>
+            <svg id="log" role="img" aria-label="Storico in scala logaritmica" viewBox="0 0 510 305"></svg>
+          </article>
+        </div>
+
+        <p class="note" id="insight" aria-live="polite"></p>
+        <button id="reset" type="button">Ripristina il confronto iniziale</button>
+
+        <section class="explain">
+          <h2>Una curva più ripida è una bolla?</h2>
+          <p>No: non basta il grafico per dirlo. In scala lineare lo stesso aumento percentuale produce più punti se l'indice parte da un livello più alto. La scala logaritmica consente di confrontare meglio le variazioni relative; non misura però se il prezzo sia giustificato dai fondamentali.</p>
+          <p class="source">Fonte: <a href="https://index.dinsightlab.com/sp500-price-history/">Index Investment Lab, S&amp;P 500 price history by year</a> (chiusure Yahoo Finance, ^GSPC). Indice di prezzo nominale, esclusi dividendi e inflazione; i dati annuali non mostrano le oscillazioni infrannuali. Nessuna previsione di mercato.</p>
+        </section>
+      </section>
+    </main>
+    <footer>agosteeno · Un laboratorio personale</footer>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+/* Presentation specific to Market Weight vs Equal Weight. */
+body { line-height: 1.5; }
+header { gap: 12px; }
+main { max-width: 1100px; padding: 36px 24px 48px; }
+.eyebrow { font-size: 12px; }
+h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.045em; }
+h2 { margin: 0 0 6px; font-size: 22px; font-weight: 650; letter-spacing: -.025em; }
+h3 { margin: 0 0 3px; font-size: 19px; font-weight: 650; }
+p { margin: 0 0 12px; }
+section { margin-top: 24px; padding-top: 20px; }
+button:hover { background: #e5eded; }
+a:focus-visible { outline: 3px solid #8ab3bf; outline-offset: 3px; }
+footer { padding: 22px; font-size: 13px; }
+.intro { max-width:800px;color:var(--muted) }
+.note { font-size:14px;color:var(--muted) }
+.section-head { display:flex;justify-content:space-between;gap:16px;align-items:flex-start }
+.table-wrap { overflow:auto }
+table { width:100%;border-collapse:collapse;text-align:left;font-size:14px;min-width:550px }
+th { font-weight:600;color:var(--muted);font-size:12px }
+td,th { padding:7px 9px;border-bottom:1px solid var(--line) }
+td:first-child,th:first-child { padding-left:0 }
+input { font:inherit;width:100%;max-width:130px;border:1px solid #bfcacc;background:white;border-radius:4px;padding:6px 9px;color:var(--ink);font-variant-numeric:tabular-nums }
+input:invalid { border-color:#b64f49 }
+input:focus-visible,button:focus-visible,a:focus-visible { outline:3px solid #8ab3bf;outline-offset:3px }
+.charts { display:grid;grid-template-columns:1fr 1fr;gap:16px }
+.panel { background:white;border:1px solid var(--line);padding:18px;border-radius:6px;min-width:0 }
+.bar-row { display:grid;grid-template-columns:80px 1fr 54px;align-items:center;gap:8px;margin:8px 0;font-size:13px }
+.track { height:13px;border-radius:2px;background:#eef0ed;overflow:hidden }
+.bar { height:100%;border-radius:2px }
+.usa { background:var(--usa) }
+.europe { background:var(--europe) }
+.japan { background:var(--japan) }
+.bar-value { text-align:right;font-variant-numeric:tabular-nums }
+.stats { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line) }
+small { color:var(--muted);display:block;font-size:12px }
+.stats strong { display:block;font-size:26px;letter-spacing:-.04em;font-variant-numeric:tabular-nums }
+.legend { display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0 }
+.swatch { display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px }
+.region-row { display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:center;margin:10px 0;font-size:13px }
+.stack { display:flex;height:33px;overflow:hidden;border-radius:3px;background:#eef0ed }
+.segment { display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:12px;overflow:hidden;white-space:nowrap;font-variant-numeric:tabular-nums }
+.region-values { grid-column:2;font-size:12px;color:var(--muted);margin-top:-5px }
+.insight { font-size:14px;color:var(--ink);margin:14px 0 0 }
+.explain { max-width:800px }
+@media (max-width: 650px) {
+  main { padding: 28px 15px; }
+  .charts { grid-template-columns: 1fr; }
+  .panel { padding: 14px; }
+  .region-row { grid-template-columns: 1fr; }
+  .region-values { grid-column: 1; }
+  .section-head { gap: 8px; }
+  .stats strong { font-size: 24px; }
+}
+
